@@ -44,7 +44,7 @@ function Section({ title, to, events, note }) {
       </div>
       <div className="grid">
         {events.map((e, i) => (
-          <EventCard key={e.id} event={e} note={note?.(i)} />
+          <EventCard key={e.id} event={e} note={note?.(i)} priority={i < 4} />
         ))}
       </div>
     </section>

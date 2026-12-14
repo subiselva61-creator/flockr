@@ -95,10 +95,20 @@ input[type='checkbox'] { accent-color: var(--coral); }
 
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
 .art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.art-frame { position: relative; display: block; overflow: hidden; background: #12121a; }
+.art-frame > .art { display: block; width: 100%; height: 100%; }
+.art-frame > .photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.art-frame > .photo.ready { opacity: 1; }
 .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .card:hover { border-color: #46465a; }
 .card-link { color: inherit; display: block; }
 .card-link:hover { text-decoration: none; }
+.card .art-frame,
 .card .art { aspect-ratio: 16 / 10; height: auto; }
 .card-body { padding: 0.8rem 1rem 1rem; }
 .card-body p { margin: 0.15rem 0; color: var(--muted); font-size: 0.92rem; }
@@ -139,13 +149,14 @@ input[type='checkbox'] { accent-color: var(--coral); }
 .row-date { display: flex; flex-direction: column; align-items: center; width: 3rem; flex: none; text-transform: uppercase; font-size: 0.75rem; color: var(--muted); }
 .row-date strong { font-size: 1.6rem; color: var(--text); line-height: 1.1; }
 .row-art { width: 8.5rem; aspect-ratio: 4 / 3; flex: none; border-radius: 10px; overflow: hidden; }
+.row-art .art-frame { width: 100%; height: 100%; }
 .row-body { flex: 1; min-width: 0; }
 .row-body h3 a { color: var(--text); }
 .row-body p { margin: 0.2rem 0; color: var(--muted); font-size: 0.92rem; }
 .row-body .ticket { color: var(--text); }
 
 .detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; margin-top: 1rem; }
-.detail-art { aspect-ratio: 4 / 3; height: auto; border-radius: 16px; }
+.detail-art { aspect-ratio: 4 / 3; height: auto; border-radius: 16px; overflow: hidden; }
 .detail h1 { margin-top: 0.2rem; }
 .big-price { font-size: 1.5rem; font-weight: 600; }
 .tickets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }

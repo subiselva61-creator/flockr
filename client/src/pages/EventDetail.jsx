@@ -98,7 +98,7 @@ export default function EventDetail() {
         ← {t('back')}
       </Link>
       <div className="detail">
-        <EventArt event={event} className="detail-art" />
+        <EventArt event={event} className="detail-art" width={960} ratio="4:3" priority />
         <div>
           <p className="date-chip">
             {when(event, locale, t)}

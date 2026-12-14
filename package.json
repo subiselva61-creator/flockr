@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "dev": "node node_modules/concurrently/dist/bin/index.js -k -n api,web -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client",
+    "build": "npm run build -w client && rm -rf public && cp -R client/dist public",
     "start": "npm run start -w server",
     "seed": "npm run seed -w server",
     "import": "npm run import -w server",

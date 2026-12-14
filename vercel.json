@@ -1,6 +1,17 @@
 {
   "buildCommand": "npm run build",
   "installCommand": "npm ci",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "memory": 1024,
+      "includeFiles": "client/dist/**"
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/import",
